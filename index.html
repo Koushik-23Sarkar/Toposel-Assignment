@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
+    <title>bolly — Knock Out Flakes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #EDEAE3;
+            --bg-soft: #E4E0D8;
+            --purple: #5B3FA0;
+            --purple-dark: #372258;
+            --purple-deep: #211238;
+            --purple-light: #B7A4E0;
+            --lime: #D8FF3E;
+            --ink: #131215;
+            --paper: #FBFAF7;
+            --navy: #181528;
+            --radius: 999px;
+            --wrap: 1240px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .wrap {
+            max-width: var(--wrap);
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        ::selection {
+            background: var(--lime);
+            color: var(--ink);
+        }
+
+        /* ---------- NAV ---------- */
+        header {
+            position: relative;
+            z-index: 50;
+            padding: 28px 0 0;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 24px;
+            letter-spacing: -0.5px;
+            font-style: italic;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--purple-light);
+            background: linear-gradient(180deg, #c9b8ea, #b39ee0);
+            border-radius: var(--radius);
+            padding: 8px 8px;
+        }
+
+        .nav-menu a {
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            color: var(--purple-deep);
+            transition: background .25s ease, color .25s ease;
+            white-space: nowrap;
+        }
+
+        .nav-menu a:hover {
+            background: var(--paper);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .cart-label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cart-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--lime);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(216, 255, 62, .5);
+            flex-shrink: 0;
+        }
+
+        .burger {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--ink);
+            background: transparent;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .burger span,
+        .burger span::before,
+        .burger span::after {
+            content: '';
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: var(--ink);
+            position: relative;
+        }
+
+        .burger span::before {
+            position: absolute;
+            top: -6px;
+        }
+
+        .burger span::after {
+            position: absolute;
+            top: 6px;
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            position: relative;
+            margin-top: 18px;
+            border-radius: 32px;
+            background: linear-gradient(180deg, #F1EEE8 0%, #E3DEE9 55%, #D9D2E6 100%);
+            overflow: hidden;
+            min-height: 640px;
+            padding: 56px 0 40px;
+        }
+
+        .hero-bg-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 60vw;
+            height: 60vw;
+            max-width: 760px;
+            max-height: 760px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 40%, #d6ccec 0%, rgba(214, 204, 236, 0) 70%);
+            transform: translate(-50%, -46%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr 1fr;
+            align-items: center;
+            min-height: 520px;
+            margin-left: 50px;
+            margin-right: 50px;
+        }
+
+        .hero-left {
+            position: relative;
+            z-index: 4;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            margin-bottom: 18px;
+        }
+
+        .badge span {
+            background: var(--purple);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: var(--radius);
+            font-size: 11px;
+        }
+
+        .headline {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(40px, 6.4vw, 80px);
+            line-height: 0.92;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .hero-right {
+            position: relative;
+            z-index: 4;
+            text-align: right;
+            justify-self: end;
+            max-width: 230px;
+        }
+
+        .hero-right p {
+            font-family: 'Fraunces', serif;
+            font-size: 17px;
+            line-height: 1.4;
+            margin: 0 0 22px;
+        }
+
+        .hero-right em {
+            font-style: italic;
+            color: var(--purple);
+        }
+
+        .explore-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--navy);
+            color: #fff;
+            padding: 12px 10px 12px 20px;
+            border-radius: var(--radius);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .05em;
+            border: none;
+            cursor: pointer;
+        }
+
+        .explore-btn .arrow {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        /* ---------- 3D STAGE ---------- */
+        .stage-col {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #bottle-stage {
+            width: 100%;
+            max-width: 460px;
+            aspect-ratio: 1/1.05;
+            touch-action: none;
+            cursor: grab;
+            position: relative;
+        }
+
+        #bottle-stage.dragging {
+            cursor: grabbing;
+        }
+
+        #bottle-stage canvas {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .drag-hint {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--purple-dark);
+            background: rgba(255, 255, 255, .6);
+            padding: 6px 14px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            pointer-events: none;
+            opacity: .85;
+            transition: opacity .4s ease;
+            white-space: nowrap;
+        }
+
+        .drag-hint.hide {
+            opacity: 0;
+        }
+
+        /* ---------- SHOP STRIP ---------- */
+        .strip {
+            margin-top: 64px;
+        }
+
+        .strip-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .strip-head h2 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(26px, 3.4vw, 40px);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .strip-head p {
+            max-width: 340px;
+            color: #565056;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--paper);
+            border-radius: 22px;
+            padding: 26px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card .swatch {
+            width: 100%;
+            aspect-ratio: 1/0.85;
+            border-radius: 16px;
+            background: linear-gradient(150deg, var(--sw1), var(--sw2));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card .swatch::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, .35), transparent 55%);
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .card p {
+            margin: 0;
+            font-size: 13px;
+            color: #6b656c;
+            line-height: 1.5;
+        }
+
+        .card .price {
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: auto;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            margin-top: 80px;
+            padding: 48px 0 40px;
+            border-top: 1px solid #d8d2c8;
+        }
+
+        .foot-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .foot-links {
+            display: flex;
+            gap: 22px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #5a555a;
+        }
+
+        .foot-copy {
+            font-size: 12px;
+            color: #8b858c;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 980px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 22px;
+            }
+
+            .hero-left,
+            .hero-right {
+                justify-self: center;
+                text-align: center;
+                max-width: 520px;
+            }
+
+            .headline {
+                font-size: clamp(38px, 11vw, 64px);
+            }
+
+            .stage-col {
+                order: -1;
+            }
+
+            #bottle-stage {
+                max-width: 340px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .cart-label {
+                display: none;
+            }
+
+            .cards {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .wrap {
+                padding: 0 18px;
+            }
+
+            .hero {
+                border-radius: 22px;
+                padding: 36px 0 30px;
+                min-height: auto;
+            }
+
+            .headline {
+                font-size: clamp(34px, 13vw, 50px);
+                line-height: 0.95;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .strip {
+                margin-top: 48px;
+            }
+
+            #bottle-stage {
+                max-width: 280px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .foot-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 340px) {
+            .headline {
+                font-size: 32px;
+            }
+
+            #bottle-stage {
+                max-width: 240px;
+            }
+        }
+
+        /* mobile dropdown menu */
+        .mobile-menu {
+            display: none;
+            position: absolute;
+            top: 78px;
+            right: 32px;
+            background: var(--paper);
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .15);
+            padding: 10px;
+            flex-direction: column;
+            z-index: 60;
+            min-width: 160px;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 10px;
+        }
+
+        .mobile-menu a:hover {
+            background: var(--bg-soft);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrap">
+        <header>
+            <nav class="nav">
+                <div class="logo">bolly</div>
+                <div class="nav-menu">
+                    <a href="#shop">Shop +</a>
+                    <a href="#about">About</a>
+                    <a href="#blog">Blog</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="nav-right">
+                    <span class="cart-label">Cart</span>
+                    <div class="cart-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M6 6h15l-1.5 9h-12z" stroke="#181528" stroke-width="1.8" stroke-linejoin="round" />
+                            <circle cx="9.5" cy="19.5" r="1.3" fill="#181528" />
+                            <circle cx="17.5" cy="19.5" r="1.3" fill="#181528" />
+                            <path d="M3 3h2l1 3" stroke="#181528" stroke-width="1.8" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <button class="burger" id="burgerBtn" aria-label="Menu"><span></span></button>
+                </div>
+            </nav>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="#shop">Shop</a>
+                <a href="#about">About</a>
+                <a href="#blog">Blog</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </header>
+
+        <section class="hero" id="top">
+            <div class="hero-bg-ring"></div>
+            <div class="hero-inner">
+                <div class="hero-left">
+                    <div class="badge"><span>FROM ROOT</span> TO SHINE</div>
+                    <h1 class="headline">Knock<br>Out<br>Flakes</h1>
+                </div>
+
+                <div class="stage-col">
+                    <div id="bottle-stage">
+                        <div class="drag-hint" id="dragHint">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                <path d="M8 9l-4 3 4 3M16 9l4 3-4 3" stroke="#372258" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            drag to rotate
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-right">
+                    <p>Journey in to the <em>wonderful</em> world of shampoo</p>
+                    <button class="explore-btn"
+                        onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+                        EXPLORE MORE
+                        <span class="arrow">↗</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- <section class="strip" id="shop">
+            <div class="strip-head">
+                <h2>Shop the range</h2>
+                <p>Small-batch haircare, formulated to calm the scalp and bring the shine back — one wash at a time.</p>
+            </div>
+            <div class="cards">
+                <div class="card" style="--sw1:#6c4fa6;--sw2:#3a2766;">
+                    <div class="swatch"></div>
+                    <h3>Clarify Shampoo</h3>
+                    <p>Deep-cleans buildup and flakes without stripping natural oils.</p>
+                    <div class="price">₹649</div>
+                </div>
+                <div class="card" style="--sw1:#8f79c9;--sw2:#4c3a7f;">
+                    <div class="swatch"></div>
+                    <h3>Restore Conditioner</h3>
+                    <p>Locks in moisture for a smoother, frizz-free finish.</p>
+                    <div class="price">₹599</div>
+                </div>
+                <div class="card" style="--sw1:#b6a6da;--sw2:#6a5596;">
+                    <div class="swatch"></div>
+                    <h3>Root Serum</h3>
+                    <p>Lightweight tonic that soothes the scalp between washes.</p>
+                    <div class="price">₹799</div>
+                </div>
+            </div>
+        </section> -->
+
+        <footer id="contact">
+            <div class="foot-inner">
+                <div class="logo">bolly</div>
+                <div class="foot-links">
+                    <a href="#shop">Shop</a>
+                    <a href="#about">About</a>
+                    <a href="#blog">Blog</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="foot-copy">© 2026 bolly haircare. All rights reserved.</div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        (function () {
+            const stage = document.getElementById('bottle-stage');
+            const hint = document.getElementById('dragHint');
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+            camera.position.set(0, 0.15, 7);
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            stage.appendChild(renderer.domElement);
+
+            function resize() {
+                const w = stage.clientWidth, h = stage.clientHeight;
+                renderer.setSize(w, h, false);
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+            }
+            window.addEventListener('resize', resize);
+
+            // lights
+            scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+            const key = new THREE.DirectionalLight(0xffffff, 1.1);
+            key.position.set(3, 5, 4);
+            scene.add(key);
+            const fill = new THREE.DirectionalLight(0xd8c9ff, 0.5);
+            fill.position.set(-4, 1, 3);
+            scene.add(fill);
+            const rim = new THREE.DirectionalLight(0xffffff, 0.5);
+            rim.position.set(0, 3, -5);
+            scene.add(rim);
+
+            const bottle = new THREE.Group();
+            scene.add(bottle);
+
+            // ---- label texture (wraps around the bottle body) ----
+            function buildLabelTexture() {
+                const c = document.createElement('canvas');
+                c.width = 1024; c.height = 1024;
+                const ctx = c.getContext('2d');
+
+                // base gradient purple wrap
+                const grad = ctx.createLinearGradient(0, 0, 0, 1024);
+                grad.addColorStop(0, '#7457b8');
+                grad.addColorStop(0.5, '#5B3FA0');
+                grad.addColorStop(1, '#382364');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, 1024, 1024);
+
+                // subtle vertical seam shading to fake cylinder lighting
+                const seam = ctx.createLinearGradient(0, 0, 1024, 0);
+                seam.addColorStop(0, 'rgba(0,0,0,0.28)');
+                seam.addColorStop(0.22, 'rgba(0,0,0,0)');
+                seam.addColorStop(0.5, 'rgba(255,255,255,0.10)');
+                seam.addColorStop(0.78, 'rgba(0,0,0,0)');
+                seam.addColorStop(1, 'rgba(0,0,0,0.32)');
+                ctx.fillStyle = seam;
+                ctx.fillRect(0, 0, 1024, 1024);
+
+                // front label panel (front face centered around x=512)
+                const fx = 512;
+                ctx.save();
+                ctx.textAlign = 'center';
+
+                ctx.fillStyle = 'rgba(255,255,255,0.92)';
+                ctx.font = '700 22px Inter, sans-serif';
+                ctx.letterSpacing = '3px';
+                ctx.fillText('HANDCRAFTED HAIRCARE', fx, 300);
+
+                ctx.font = 'italic 900 130px Georgia, serif';
+                ctx.fillStyle = '#ffffff';
+                ctx.fillText('bolly', fx, 460);
+
+                ctx.font = '600 30px Inter, sans-serif';
+                ctx.fillStyle = 'rgba(255,255,255,0.95)';
+                ctx.fillText('Clarify', fx, 560);
+
+                ctx.font = '400 24px Inter, sans-serif';
+                ctx.fillStyle = 'rgba(255,255,255,0.8)';
+                ctx.fillText('Shampoo', fx, 596);
+
+                ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(fx - 140, 630);
+                ctx.lineTo(fx + 140, 630);
+                ctx.stroke();
+
+                ctx.font = '600 18px Inter, sans-serif';
+                ctx.fillStyle = 'rgba(255,255,255,0.75)';
+                ctx.fillText('200 ML  •  ROOT TO SHINE', fx, 668);
+
+                ctx.restore();
+
+                const tex = new THREE.CanvasTexture(c);
+                tex.anisotropy = 4;
+                tex.wrapS = THREE.RepeatWrapping;
+                return tex;
+            }
+
+            const labelTexture = buildLabelTexture();
+
+            // ---- bottle body (flattened oval cylinder) ----
+            const bodyGeo = new THREE.CylinderGeometry(1, 1, 1.8, 48, 1, false);
+            const bodyMat = new THREE.MeshStandardMaterial({
+                map: labelTexture,
+                roughness: 0.35,
+                metalness: 0.05,
+            });
+            const body = new THREE.Mesh(bodyGeo, bodyMat);
+            body.scale.set(0.62, 1, 0.34);
+            bottle.add(body);
+
+            // shoulder taper toward neck
+            const shoulderGeo = new THREE.CylinderGeometry(0.34, 1, 0.42, 48);
+            const shoulderMat = new THREE.MeshStandardMaterial({ color: 0x5b3fa0, roughness: 0.35 });
+            const shoulder = new THREE.Mesh(shoulderGeo, shoulderMat);
+            shoulder.scale.set(0.62, 1, 0.34);
+            shoulder.position.y = 1.11;
+            bottle.add(shoulder);
+
+            // neck
+            const neckGeo = new THREE.CylinderGeometry(0.2, 0.22, 0.35, 32);
+            const neckMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 });
+            const neck = new THREE.Mesh(neckGeo, neckMat);
+            neck.position.y = 1.50;
+            bottle.add(neck);
+
+            // pump collar
+            const collarGeo = new THREE.CylinderGeometry(0.26, 0.26, 0.14, 32);
+            const collar = new THREE.Mesh(collarGeo, new THREE.MeshStandardMaterial({ color: 0xf4f2ee, roughness: 0.5 }));
+            collar.position.y = 1.70;
+            bottle.add(collar);
+
+            // pump head (angled box)
+            const headGeo = new THREE.BoxGeometry(0.5, 0.24, 0.34);
+            const head = new THREE.Mesh(headGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 }));
+            head.position.set(0.05, 1.88, 0);
+            head.rotation.z = 0.15;
+            bottle.add(head);
+
+            // nozzle
+            const nozzleGeo = new THREE.CylinderGeometry(0.045, 0.045, 0.42, 16);
+            const nozzle = new THREE.Mesh(nozzleGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 }));
+            nozzle.rotation.z = Math.PI / 2;
+            nozzle.position.set(0.38, 1.90, 0);
+            bottle.add(nozzle);
+
+            // stem connecting head to bottle
+            const stemGeo = new THREE.CylinderGeometry(0.05, 0.05, 0.28, 16);
+            const stem = new THREE.Mesh(stemGeo, new THREE.MeshStandardMaterial({ color: 0xe6e3dd, roughness: 0.5 }));
+            stem.position.y = 1.78;
+            bottle.add(stem);
+
+            // soft contact shadow
+            const shadowGeo = new THREE.CircleGeometry(1.1, 48);
+            const shadowMat = new THREE.MeshBasicMaterial({
+                color: 0x000000, transparent: true, opacity: 0.16
+            });
+            const shadow = new THREE.Mesh(shadowGeo, shadowMat);
+            shadow.rotation.x = -Math.PI / 2;
+            shadow.position.y = -0.94;
+            shadow.scale.set(1, 1, 0.6);
+            scene.add(shadow);
+
+            bottle.position.y = -0.15;
+            bottle.rotation.y = -0.4;
+
+            // ---- interaction: drag to rotate (mouse + touch via pointer events) ----
+            let isDragging = false;
+            let prevX = 0, prevY = 0;
+            let velocityY = 0;
+            let autoRotate = true;
+            let hintHidden = false;
+
+            function hideHint() {
+                if (!hintHidden) { hint.classList.add('hide'); hintHidden = true; }
+            }
+
+            stage.addEventListener('pointerdown', (e) => {
+                isDragging = true;
+                autoRotate = false;
+                hideHint();
+                stage.classList.add('dragging');
+                prevX = e.clientX; prevY = e.clientY;
+                stage.setPointerCapture(e.pointerId);
+            });
+
+            stage.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - prevX;
+                const dy = e.clientY - prevY;
+                prevX = e.clientX; prevY = e.clientY;
+                bottle.rotation.y += dx * 0.012;
+                bottle.rotation.x += dy * 0.006;
+                bottle.rotation.x = Math.max(-0.5, Math.min(0.5, bottle.rotation.x));
+                velocityY = dx * 0.012;
+            });
+
+            function endDrag() {
+                isDragging = false;
+                stage.classList.remove('dragging');
+            }
+            stage.addEventListener('pointerup', endDrag);
+            stage.addEventListener('pointerleave', endDrag);
+            stage.addEventListener('pointercancel', endDrag);
+
+            function animate() {
+                requestAnimationFrame(animate);
+                if (!isDragging) {
+                    if (Math.abs(velocityY) > 0.0005) {
+                        bottle.rotation.y += velocityY;
+                        velocityY *= 0.94;
+                    } else if (autoRotate) {
+                        bottle.rotation.y += 0.0035;
+                    }
+                }
+                renderer.render(scene, camera);
+            }
+
+            resize();
+            animate();
+
+            // hide hint automatically after a while
+            setTimeout(hideHint, 4500);
+        })();
+
+        // mobile menu toggle
+        const burgerBtn = document.getElementById('burgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        burgerBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+        document.querySelectorAll('.mobile-menu a').forEach(a => {
+            a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+        });
+    </script>
+</body>
+
+</html>
